@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS-7 :: Secure Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- favicon hidden hint: look at what you aren't looking at -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>"/>
+</head>
+<body>
+
+  <div id="scanline"></div>
+  <div id="noise"></div>
+
+  <div id="boot-screen">
+    <div id="boot-log"></div>
+  </div>
+
+  <div id="main-terminal" class="hidden">
+
+    <header>
+      <div class="logo-block">
+        <span class="logo-glyph">N7</span>
+        <div class="logo-text">
+          <span class="logo-title">NEXUS-7</span>
+          <span class="logo-sub">CLASSIFIED FINANCIAL NODE // BUILD 0x4C45535445520A</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="tag blink-slow">⬤ LIVE SESSION</span>
+        <span class="tag">USER: <b>GHOST_OPERATIVE</b></span>
+        <span class="tag" id="clock-display">--:--:--</span>
+      </div>
+    </header>
+
+    <div id="terminal-body">
+
+      <div id="sidebar">
+        <div class="sidebar-label">// MODULES</div>
+        <ul id="nav-list">
+          <li class="nav-item active" data-panel="panel-briefing">📁 MISSION BRIEF</li>
+          <li class="nav-item" data-panel="panel-ledger">📊 LEDGER ACCESS</li>
+          <li class="nav-item" data-panel="panel-auth">🔑 AUTH BYPASS</li>
+          <li class="nav-item" data-panel="panel-comms">📡 COMMS INTERCEPT</li>
+          <li class="nav-item" data-panel="panel-vault">🏦 VAULT</li>
+        </ul>
+        <div class="sidebar-footer">
+          <div class="mem-bar"><span>MEM</span><div class="bar"><div class="fill" style="width:67%"></div></div><span>67%</span></div>
+          <div class="mem-bar"><span>NET</span><div class="bar"><div class="fill" style="width:34%"></div></div><span>34%</span></div>
+        </div>
+      </div>
+
+      <div id="content-area">
+
+        
+        <div class="panel active" id="panel-briefing">
+          <div class="panel-header">// MISSION BRIEF :: OPERATION GHOST LEDGER</div>
+          <div class="panel-body typewriter-zone">
+            <p class="story-line delay-1">▶ CLASSIFIED — EYES ONLY</p>
+            <p class="story-line delay-2">Three days ago, a secure financial node operated by <span class="hl">NEXUS CAPITAL SYSTEMS</span> went dark.</p>
+            <p class="story-line delay-3">Our inside man — codename <span class="hl">LESTER_9</span> — managed to extract a partial memory dump before the wipe.</p>
+            <p class="story-line delay-4">He says the node was used to route <span class="hl">$847,000,000</span> in untraceable transfers over 14 months.</p>
+            <p class="story-line delay-5">Someone on the inside sold access. We don't know who.</p>
+            <p class="story-line delay-6">The node's authentication system is still partially alive. It's your job to get in.</p>
+            <p class="story-line delay-7">Find the proof. Extract the key. Don't get burned.</p>
+            <br/>
+            <p class="story-line delay-8">— <span class="hl-red">LESTER_9</span> // encrypted comm // 03:41 UTC</p>
+            <br/>
+            <div class="story-line delay-9 hint-block">
+              <span class="dim">// LESTER NOTE: "The system's auth key was Base64'd and shoved into the validator. They thought nobody would look at the JS. Idiots."</span>
+            </div>
+          </div>
+        </div>
+
+     
+        <div class="panel" id="panel-ledger">
+          <div class="panel-header">// TRANSACTION LEDGER :: READ-ONLY ACCESS</div>
+          <div class="panel-body">
+            <table class="ledger-table">
+              <thead>
+                <tr><th>#</th><th>TIMESTAMP</th><th>ORIGIN</th><th>DEST</th><th>AMOUNT</th><th>STATUS</th></tr>
+              </thead>
+              <tbody id="ledger-tbody">
+               
+              </tbody>
+            </table>
+            <div class="ledger-footer">
+              <span class="dim">// 14 months of transactions. One account never appears as a destination.</span>
+              <span class="dim" id="ledger-hash-display"></span>
+            </div>
+          </div>
+        </div>
+
+       
+        <div class="panel" id="panel-auth">
+          <div class="panel-header">// AUTH BYPASS :: NODE AUTHENTICATION LAYER</div>
+          <div class="panel-body">
+            <div class="auth-desc">
+              <p>The node's authentication module is running. Provide the correct <span class="hl">ACCESS KEY</span> to unlock the vault.</p>
+              <p class="dim">// Hint from Lester: "They encoded it. Then they encoded the encoding. Check what the validator actually checks against."</p>
+            </div>
+            <div class="auth-form">
+              <div class="input-row">
+                <label>ACCESS KEY:</label>
+                <input type="text" id="auth-input" placeholder="Enter access key..." autocomplete="off" spellcheck="false"/>
+              </div>
+              <div class="input-row">
+                <label>OPERATOR ID:</label>
+                <input type="text" id="op-input" placeholder="Enter operator ID..." autocomplete="off" spellcheck="false"/>
+              </div>
+              <button id="auth-btn">▶ AUTHENTICATE</button>
+            </div>
+            <div id="auth-result" class="auth-result hidden"></div>
+            <div id="flag1-display" class="flag-display hidden"></div>
+          </div>
+        </div>
+
+        
+        <div class="panel" id="panel-comms">
+          <div class="panel-header">// COMMS INTERCEPT :: ENCRYPTED CHANNEL LOGS</div>
+          <div class="panel-body">
+            <div class="comm-log" id="comm-log-display">
+             
+            </div>
+            <div class="dim" style="margin-top:1rem;">// Some messages appear corrupted. Corruption may be intentional.</div>
+          </div>
+        </div>
+
+       
+        <div class="panel" id="panel-vault">
+          <div class="panel-header">// VAULT :: HIGH-SECURITY ASSET CONTAINER</div>
+          <div class="panel-body">
+            <div id="vault-locked-msg">
+              <p class="hl-red">⛔ VAULT SEALED — AUTHENTICATION REQUIRED</p>
+              <p class="dim">Complete AUTH BYPASS module to proceed.</p>
+            </div>
+            <div id="vault-unlocked-msg" class="hidden">
+              <p class="hl">✅ VAULT UNLOCKED — OPERATOR ACCESS GRANTED</p>
+              <br/>
+              <p>Asset inventory loaded. Financial routing table decrypted.</p>
+              <p>Internal audit log: <span class="hl">14 months. 1,204 transfers. 3 operators.</span></p>
+              <br/>
+              <div class="vault-entry">
+                <div class="vault-label">OPERATOR A :: <span class="dim">CODENAME: MIKEY_D</span></div>
+                <div class="vault-val">CLEARED — Authorized signatory</div>
+              </div>
+              <div class="vault-entry">
+                <div class="vault-label">OPERATOR B :: <span class="dim">CODENAME: FRANK_L</span></div>
+                <div class="vault-val">CLEARED — Junior routing access</div>
+              </div>
+              <div class="vault-entry">
+                <div class="vault-label">OPERATOR C :: <span class="dim">CODENAME: UNKNOWN</span></div>
+                <div class="vault-val hl-red">⚠ ANOMALY — Routes to SHADOW_ACC_07 detected</div>
+              </div>
+              <br/>
+              <p class="dim">// The betrayer is Operator C. But who is Operator C?</p>
+              <p class="dim">// The answer is buried deeper. This vault only shows the surface.</p>
+              <br/>
+              <div id="flag1-vault-display" class="flag-display"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <span class="dim">NEXUS-7 NODE // MEMORY BUILD 4C455354455200 // LESTER_9 EXTRACTION TOOL v0.3.1</span>
+      <span id="footer-status" class="dim">STATUS: IDLE</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
